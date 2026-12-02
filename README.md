@@ -14,7 +14,7 @@ A reusable authentication starter for NestJS APIs, written in strict TypeScript.
 - [x] JWT access tokens + refresh token rotation with reuse detection
 - [x] Role-based access control (RBAC)
 - [x] Security hardening: Helmet, CORS allowlist, rate limiting
-- [ ] Unit and e2e tests, CI, Docker image
+- [x] Unit and e2e tests, CI, Docker image
 
 ## Getting started
 
