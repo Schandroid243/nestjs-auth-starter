@@ -4,7 +4,7 @@ import { User } from '../users/entities/user.entity';
 import { RefreshToken } from '../auth/entities/refresh-token.entity';
 
 // Load environment variables from .env file
-config();
+config({ path: process.env.ENV_FILE ?? '.env', quiet: true });
 
 export const AppDataSource = new DataSource({
   type: 'postgres',

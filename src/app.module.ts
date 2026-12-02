@@ -7,6 +7,7 @@ import { envValidationSchema } from './config/env.validation';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
+import { RefreshToken } from './auth/entities/refresh-token.entity';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 
@@ -21,6 +22,7 @@ import { AuthModule } from './auth/auth.module';
     ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: envValidationSchema,
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
     }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
@@ -28,8 +30,10 @@ import { AuthModule } from './auth/auth.module';
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         url: configService.get<string>('DATABASE_URL'),
-        entities: [User],
+        entities: [User, RefreshToken],
+        migrations: [__dirname + '/database/migrations/*{.ts,.js}'], // Exécuter les migrations automatiquement sauf en mode test
         synchronize: false, //To force the usage of migrations instead of auto-syncing
+        retryAttempts: process.env.NODE_ENV === 'test' ? 0 : 9,
       }),
     }),
     UsersModule,
