@@ -45,9 +45,6 @@ export class AuthController {
   @Get('me')
   @UseGuards(JwtAuthGuard)
   getMe(@CurrentUser() user: AuthenticatedUser) {
-    return {
-      message: 'Accès autorisé',
-      user,
-    };
+    return this.authService.getProfile(user.id);
   }
 }

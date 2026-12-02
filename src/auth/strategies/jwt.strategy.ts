@@ -3,6 +3,7 @@ import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
 import { UsersService } from '../../users/users.service';
+import { AuthenticatedUser } from '../auth.controller';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
@@ -16,8 +17,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       secretOrKey: configService.get<string>('JWT_ACCESS_SECRET')!,
     });
   }
-  async validate(payload: { sub: string; role: string }) {
-    const user = await this.usersService.findByEmail(payload.sub);
-    return { id: user?.id, role: user?.role };
+  validate(payload: { sub: string; role: string }): AuthenticatedUser {
+    return { id: payload.sub, role: payload.role };
   }
 }
