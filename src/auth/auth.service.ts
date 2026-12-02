@@ -34,6 +34,15 @@ export class AuthService {
     });
   }
 
+  async getProfile(userId: string) {
+    const user = await this.usersService.findById(userId);
+    if (!user) {
+      throw new UnauthorizedException('Utilisateur non trouvé.');
+    }
+    if (!userId) throw new UnauthorizedException();
+    return { id: user.id, email: user.email, role: user.role };
+  }
+
   async login(
     loginDto: LoginDto,
   ): Promise<{ accessToken: string; refreshToken: string; expiresAt: Date }> {
